@@ -1,0 +1,6 @@
+paper/
+CLAUDE.md
+PLAN.md
+*.tmp
+__pycache__/
+.claude/

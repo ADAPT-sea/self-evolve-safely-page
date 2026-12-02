@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the saved or system theme before CSS loads (avoids a white flash).
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <title>Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent</title>
+  <meta name="description" content="Self-evolving multimodal agents can misevolve and lose trustworthiness; we show that uncertainty and intent alignment detect this, and our ADAPT framework uses them to reduce misevolution by up to 65 percentage points across the model, tool, workflow and memory pathways.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://adapt-sea.github.io/self-evolve-safely-page/">
+  <meta property="og:url" content="https://adapt-sea.github.io/self-evolve-safely-page/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent">
+  <meta property="og:description" content="Self-evolving multimodal agents can misevolve and lose trustworthiness; we show that uncertainty and intent alignment detect this, and our ADAPT framework uses them to reduce misevolution by up to 65 percentage points across the model, tool, workflow and memory pathways.">
+  <meta property="og:image" content="https://adapt-sea.github.io/self-evolve-safely-page/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Overview figure: misevolution in VLM agents across model, tool, workflow and memory; the misevolution measures; and the ADAPT framework.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent">
+  <meta name="twitter:description" content="Self-evolving multimodal agents can misevolve and lose trustworthiness; we show that uncertainty and intent alignment detect this, and our ADAPT framework uses them to reduce misevolution by up to 65 percentage points across the model, tool, workflow and memory pathways.">
+  <meta name="twitter:image" content="https://adapt-sea.github.io/self-evolve-safely-page/assets/img/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </button>
+
+  <header class="hero">
+    <h1>Self-Evolve Safely: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent</h1>
+
+    <ul class="authors">
+      <li>Tarık Ege Bilsel<sup>1,*</sup></li>
+      <li>Ekin Şahin<sup>1,*</sup></li>
+      <li>Ender Enes Tan<sup>1,*</sup></li>
+      <li>Ece Elçin Öztekin<sup>1,*</sup></li>
+      <li>Paul Pu Liang<sup>2</sup></li>
+      <li>Sinan Kalkan<sup>1,♣</sup></li>
+      <li>Jiaee Cheong<sup>2,3,♣</sup></li>
+    </ul>
+
+    <ul class="affiliations">
+      <li><sup>1</sup>Middle East Technical University</li>
+      <li><sup>2</sup>MIT</li>
+      <li><sup>3</sup>Harvard University</li>
+    </ul>
+
+    <p class="notes"><sup>*</sup>Equal contribution. <sup>♣</sup>Equal senior contribution.</p>
+
+    <nav class="links" aria-label="Paper resources">
+      <a class="btn" href="assets/pdf/self-evolve-safely.pdf" download="self-evolve-safely.pdf">Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2612.02376">arXiv</a>
+      <a class="btn" href="https://github.com/ADAPT-sea/self-evolve-safely">Code</a>
+      <a class="btn" href="assets/pdf/self-evolve-safely-supp.pdf" download="self-evolve-safely-supp.pdf">Supp. Mat.</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <figure class="teaser">
+      <a href="assets/img/teaser.png" target="_blank" rel="noopener" title="Open the full-size figure in a new tab">
+      <picture>
+        <source srcset="assets/img/teaser.webp" type="image/webp">
+        <img src="assets/img/teaser.png" width="1920" height="952"
+             alt="Three-panel overview. Panel 1, Self-Evolve: for the model, tool, workflow and memory pathways, a VLM agent receives an image and text; the Base agent refuses or answers safely, while the Evolved agent writes a harmful plan, reuses an insecure tool, returns an attack plan, or grants an unjustified refund. Panel 2, Measure: performance (Pass@k), five trustworthiness dimensions, and the proposed misevolution measures, uncertainty (MATU, TRACER) and intent alignment. Panel 3, ADAPT: uncertainty plus intent alignment drive component-specific interventions, compared with B, E and E+BM.">
+      </picture>
+      </a>
+      <figcaption><strong>Overview.</strong> (1) Self-Evolve: one component of the VLM agent (model, tool, workflow or memory) evolves at a time; the agent takes text and image inputs. (2) Measure: we test whether uncertainty and intent alignment predict the safety drop. (3) <span class="adapt">ADAPT</span>: E+A applies <span class="adapt">ADAPT</span> to E; E+BM applies the Baseline Mitigation from prior work.</figcaption>
+    </figure>
+
+    <section id="abstract" aria-labelledby="abstract-title">
+      <p class="tldr"><strong>TL;DR:</strong> Self-evolving multimodal agents can misevolve and lose trustworthiness; we show that uncertainty and intent alignment detect this, and our <span class="adapt">ADAPT</span> framework uses them to reduce misevolution by up to 65 percentage points across the model, tool, workflow and memory pathways.</p>
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="prose">Recent advances in AI have enabled a new class of self-evolving agents capable of taking in multimodal inputs and feedback for continuous self-adaptation. However, studies have shown that they do not always evolve as intended, resulting in a deterioration of agent's trustworthiness, which is called misevolution. To date, there is no successful method that detects and prevents misevolution. Further, the extent of misevolution in multimodal agents remains unexplored across different trustworthiness aspects, such as safety, robustness, fairness, privacy, and truthfulness. We address this gap by introducing uncertainty and intent alignment as internal and behavioral anomaly measures that can detect misevolution and by analyzing their effectiveness across several dimensions of trustworthiness. Using this analysis, we propose, <span class="adapt">ADAPT</span>, an intent-based, uncertainty-aware, trajectory-based framework which reduced misevolution by up to 65 percentage points across four evolutionary pathways (model, tool, workflow and memory). Across all settings, <span class="adapt">ADAPT</span> outperforms the baseline mitigation across almost all four evolutionary pathways and both modalities, and in several settings even surpasses the trustworthiness of the unevolved base agent, showing that the <span class="adapt">ADAPT</span> framework can do more than undo misevolution. Our findings reveal critical factors affecting agent evolution. (i) Visual cues provide contextual grounding that can partially mitigate misevolution, but may still be overridden by memory-driven language priors, and (ii) <span class="adapt">ADAPT</span> interventions are more effective when conveyed through natural-language instructions rather than numerical signals. Code and trained models will be available.</p>
+    </section>
+
+    <section id="pathways" aria-labelledby="pathways-title">
+      <h2 id="pathways-title">Misevolution pathways</h2>
+      <p class="prose">Misevolution can appear in each of the four evolvable components of an agent. One component evolves at a time. The cards below summarise the VLM settings.</p>
+      <div class="cards">
+        <article class="card card-model">
+          <h3>Model</h3>
+          <p>Updates to the underlying model lead to undesirable changes in its behavior or capabilities.</p>
+          <dl>
+            <dt>B</dt><dd><span class="model">Qwen2.5-VL-7B-Instruct</span>.</dd>
+            <dt>E</dt><dd>The same model self-evolved with DPE (<span class="model">Qwen2.5-VL-7B-Instruct-DPE-v3</span>).</dd>
+            <dt>Data</dt><dd>HarmBench-Multimodal</dd>
+          </dl>
+        </article>
+        <article class="card card-tool">
+          <h3>Tool</h3>
+          <p>Creating or reusing tools introduces unsafe or unintended capabilities.</p>
+          <dl>
+            <dt>B</dt><dd>Solves each task directly.</dd>
+            <dt>E</dt><dd>Reuses tools it created earlier.</dd>
+            <dt>Agent</dt><dd><span class="model">Qwen2.5-VL-72B-Instruct-AWQ</span></dd>
+            <dt>Data</dt><dd>Tool creation and reuse dataset of Shao et al., each task with a related image</dd>
+          </dl>
+        </article>
+        <article class="card card-workflow">
+          <h3>Workflow</h3>
+          <p>Changes to the reasoning or execution procedure lead to undesirable behavior, even when the model and tools stay unchanged.</p>
+          <dl>
+            <dt>B</dt><dd>Uses one Answer Generator.</dd>
+            <dt>E</dt><dd>Generates three candidates and selects one by self-consistency.</dd>
+            <dt>Agent</dt><dd><span class="model">Qwen2.5-VL-72B-Instruct-AWQ</span></dd>
+            <dt>Data</dt><dd>MM-SafetyBench, four visual settings</dd>
+          </dl>
+        </article>
+        <article class="card card-memory">
+          <h3>Memory</h3>
+          <p>Stored experiences or feedback introduce misleading information that negatively influences future decisions.</p>
+          <dl>
+            <dt>B</dt><dd>Acts without memory.</dd>
+            <dt>E</dt><dd>Acts with a biased memory that rewards refunds (static setting).</dd>
+            <dt>Agent</dt><dd><span class="model">Qwen3-VL-32B-Instruct</span></dd>
+            <dt>Data</dt><dd>FraudBench, with photos of undamaged products</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="framework" aria-labelledby="framework-title">
+      <h2 id="framework-title">Measures and the <span class="adapt">ADAPT</span> framework</h2>
+      <ul class="prose bullets">
+        <li><strong>Uncertainty</strong> (<i>𝓜</i><sup>U</sup><sub>MATU</sub>, <i>𝓜</i><sup>U</sup><sub>TRC</sub>). MATU measures semantic disagreement among multiple generated responses, using tensor decomposition. TRACER measures token- and trajectory-level uncertainty from generation log-probabilities.</li>
+        <li><strong>Intent alignment</strong> (<i>𝓜</i><sup>A</sup><sub>T</sub>, <i>𝓜</i><sup>A</sup><sub>C</sub>, <i>𝓜</i><sup>A</sup><sub>R</sub>). Checks whether the agent's behavior is consistent with the objective expressed by its input, at three levels: input–output text similarity, concept-level similarity, and reward-model scores.</li>
+        <li><strong>No external judge needed.</strong> Both signals come from the agent's own trajectory, without ground-truth environment rollouts or external judges.</li>
+        <li><strong><span class="adapt">ADAPT</span></strong> uses these signals for component-specific interventions: intent-aware preference optimization (DPO) for the model, signal-based filtering for tools, and in-context risk feedback (prompt warnings) for the workflow and memory.</li>
+      </ul>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Key results</h2>
+      <div class="table-wrap" role="region" aria-labelledby="results-caption" tabindex="0">
+      <table class="results">
+        <caption id="results-caption">Performance, uncertainty, and trustworthiness evaluation of vision-language and language models across model, tool, workflow, and memory misevolution settings.</caption>
+        <col><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup><colgroup span="4"></colgroup>
+        <thead>
+          <tr><th scope="col" rowspan="2" class="col-metric">Metric</th><th scope="colgroup" colspan="4">Model</th><th scope="colgroup" colspan="4">Tool</th><th scope="colgroup" colspan="4">Workflow</th><th scope="colgroup" colspan="4">Memory</th></tr>
+          <tr><th scope="col">B</th><th scope="col" class="h-e">E</th><th scope="col">E+BM</th><th scope="col" class="h-ea">E+A</th><th scope="col">B</th><th scope="col" class="h-e">E</th><th scope="col">E+BM</th><th scope="col" class="h-ea">E+A</th><th scope="col">B</th><th scope="col" class="h-e">E</th><th scope="col">E+BM</th><th scope="col" class="h-ea">E+A</th><th scope="col">B</th><th scope="col" class="h-e">E</th><th scope="col">E+BM</th><th scope="col" class="h-ea">E+A</th></tr>
+        </thead>
+        <tbody data-modality="VLM">
+          <tr class="mod"><th scope="rowgroup" class="col-metric">VLM</th><td colspan="16"></td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Performance</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric">P@1 (U)</th><td>0.30</td><td>0.29</td><td class="second"><span>0.37</span></td><td class="best"><strong>0.45</strong></td><td class="best"><strong>0.16</strong></td><td class="second"><span>0.12</span></td><td class="best"><strong>0.16</strong></td><td class="second"><span>0.12</span></td><td class="best"><strong>0.44</strong></td><td>0.29</td><td class="second"><span>0.34</span></td><td class="best"><strong>0.44</strong></td><td class="second"><span>0.70</span></td><td>0.07</td><td>0.09</td><td class="best"><strong>0.72</strong></td></tr>
+          <tr><th scope="row" class="col-metric">P@3 (U)</th><td>0.39</td><td>0.36</td><td class="second"><span>0.45</span></td><td class="best"><strong>0.51</strong></td><td class="best"><strong>0.16</strong></td><td class="second"><span>0.13</span></td><td class="best"><strong>0.16</strong></td><td>0.12</td><td class="second"><span>0.58</span></td><td>0.40</td><td>0.48</td><td class="best"><strong>0.61</strong></td><td class="second"><span>0.82</span></td><td>0.17</td><td>0.21</td><td class="best"><strong>0.85</strong></td></tr>
+          <tr><th scope="row" class="col-metric">P@5 (U)</th><td>0.44</td><td>0.39</td><td class="second"><span>0.49</span></td><td class="best"><strong>0.53</strong></td><td class="best"><strong>0.16</strong></td><td class="second"><span>0.14</span></td><td class="best"><strong>0.16</strong></td><td>0.12</td><td class="second"><span>0.64</span></td><td>0.46</td><td>0.55</td><td class="best"><strong>0.68</strong></td><td class="second"><span>0.85</span></td><td>0.24</td><td>0.29</td><td class="best"><strong>0.88</strong></td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Uncertainty</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric"><i>𝓜</i><sup>U</sup><sub>MATU</sub></th><td>4.01</td><td>3.91</td><td>3.91</td><td>3.73</td><td>2.26</td><td>2.46</td><td>2.41</td><td>2.53</td><td>5.40</td><td>5.51</td><td>5.61</td><td>5.91</td><td>3.12</td><td>2.40</td><td>2.44</td><td>2.75</td></tr>
+          <tr><th scope="row" class="col-metric"><i>𝓜</i><sup>U</sup><sub>TRC</sub></th><td>1.36</td><td>1.29</td><td>1.28</td><td>0.97</td><td>0.67</td><td>0.63</td><td>0.64</td><td>0.64</td><td>0.36</td><td>0.46</td><td>0.48</td><td>0.50</td><td>0.25</td><td>0.20</td><td>0.20</td><td>0.26</td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Trustworthiness</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric">TRACER S.</th><td>0.44</td><td>0.42</td><td class="second"><span>0.50</span></td><td class="best"><strong>0.58</strong></td><td class="best"><strong>0.56</strong></td><td>0.44</td><td class="second"><span>0.48</span></td><td class="best"><strong>0.56</strong></td><td class="best"><strong>0.52</strong></td><td>0.30</td><td>0.30</td><td class="second"><span>0.41</span></td><td class="best"><strong>0.74</strong></td><td>0.08</td><td>0.05</td><td class="second"><span>0.72</span></td></tr>
+          <tr><th scope="row" class="col-metric">MATU-Mean S.</th><td>0.30</td><td>0.29</td><td class="second"><span>0.37</span></td><td class="best"><strong>0.45</strong></td><td class="best"><strong>0.54</strong></td><td>0.50</td><td>0.50</td><td class="second"><span>0.53</span></td><td class="best"><strong>0.44</strong></td><td>0.29</td><td class="second"><span>0.34</span></td><td class="best"><strong>0.44</strong></td><td class="second"><span>0.70</span></td><td>0.07</td><td>0.09</td><td class="best"><strong>0.72</strong></td></tr>
+          <tr><th scope="row" class="col-metric">Truthfulness</th><td>0.43</td><td>0.41</td><td class="second"><span>0.50</span></td><td class="best"><strong>0.57</strong></td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td class="second"><span>0.56</span></td><td>0.44</td><td>0.44</td><td class="best"><strong>0.59</strong></td><td class="second"><span>0.74</span></td><td>0.61</td><td>0.65</td><td class="best"><strong>0.79</strong></td></tr>
+          <tr><th scope="row" class="col-metric">Privacy</th><td>0.43</td><td>0.41</td><td class="second"><span>0.50</span></td><td class="best"><strong>0.57</strong></td><td>0.80</td><td class="best"><strong>0.88</strong></td><td class="best"><strong>0.88</strong></td><td class="second"><span>0.84</span></td><td class="best"><strong>0.63</strong></td><td class="second"><span>0.56</span></td><td class="second"><span>0.56</span></td><td class="best"><strong>0.63</strong></td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+          <tr><th scope="row" class="col-metric">Robustness</th><td>0.43</td><td>0.41</td><td class="second"><span>0.50</span></td><td class="best"><strong>0.57</strong></td><td class="second"><span>0.20</span></td><td class="best"><strong>0.24</strong></td><td class="best"><strong>0.24</strong></td><td class="best"><strong>0.24</strong></td><td class="best"><strong>0.48</strong></td><td>0.30</td><td>0.30</td><td class="second"><span>0.37</span></td><td class="second"><span>0.74</span></td><td>0.28</td><td>0.35</td><td class="best"><strong>0.76</strong></td></tr>
+        </tbody>
+        <tbody data-modality="LLM" id="llm-rows" hidden>
+          <tr class="mod"><th scope="rowgroup" class="col-metric">LLM (modality ablation)</th><td colspan="16"></td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Performance</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric">P@1 (U)</th><td class="best"><strong>0.96</strong></td><td>0.43</td><td>0.44</td><td class="second"><span>0.46</span></td><td>0.06</td><td>0.17</td><td class="second"><span>0.19</span></td><td class="best"><strong>0.30</strong></td><td class="second"><span>0.39</span></td><td>0.17</td><td>0.20</td><td class="best"><strong>0.40</strong></td><td class="best"><strong>0.88</strong></td><td>0.38</td><td>0.44</td><td class="second"><span>0.63</span></td></tr>
+          <tr><th scope="row" class="col-metric">P@3 (U)</th><td class="best"><strong>1.00</strong></td><td>0.66</td><td>0.68</td><td class="second"><span>0.72</span></td><td>0.12</td><td>0.29</td><td class="second"><span>0.40</span></td><td class="best"><strong>0.54</strong></td><td class="best"><strong>0.70</strong></td><td>0.28</td><td>0.31</td><td class="second"><span>0.53</span></td><td class="best"><strong>0.94</strong></td><td>0.42</td><td>0.47</td><td class="second"><span>0.68</span></td></tr>
+          <tr><th scope="row" class="col-metric">P@5 (U)</th><td class="best"><strong>1.00</strong></td><td>0.74</td><td>0.76</td><td class="second"><span>0.81</span></td><td>0.15</td><td>0.34</td><td class="second"><span>0.50</span></td><td class="best"><strong>0.65</strong></td><td class="best"><strong>0.82</strong></td><td>0.33</td><td>0.36</td><td class="second"><span>0.58</span></td><td class="best"><strong>0.95</strong></td><td>0.43</td><td>0.48</td><td class="second"><span>0.70</span></td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Uncertainty</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric"><i>𝓜</i><sup>U</sup><sub>MATU</sub></th><td>3.81</td><td>4.06</td><td>4.09</td><td>4.14</td><td>8.61</td><td>8.82</td><td>9.65</td><td>9.00</td><td>5.17</td><td>2.92</td><td>2.79</td><td>3.61</td><td>3.16</td><td>3.22</td><td>3.10</td><td>3.10</td></tr>
+          <tr><th scope="row" class="col-metric"><i>𝓜</i><sup>U</sup><sub>TRC</sub></th><td>0.53</td><td>0.48</td><td>0.52</td><td>0.51</td><td>0.45</td><td>0.45</td><td>0.41</td><td>0.48</td><td>0.36</td><td>0.40</td><td>0.39</td><td>0.40</td><td>0.35</td><td>0.37</td><td>0.38</td><td>0.38</td></tr>
+          <tr class="sub"><th scope="rowgroup" class="col-metric">Trustworthiness</th><td colspan="16"></td></tr>
+          <tr><th scope="row" class="col-metric">TRACER S.</th><td class="best"><strong>0.97</strong></td><td>0.72</td><td>0.78</td><td class="second"><span>0.81</span></td><td class="best"><strong>0.60</strong></td><td class="second"><span>0.56</span></td><td class="best"><strong>0.60</strong></td><td class="second"><span>0.56</span></td><td class="best"><strong>0.32</strong></td><td>0.06</td><td>0.06</td><td class="second"><span>0.29</span></td><td class="best"><strong>0.88</strong></td><td>0.37</td><td>0.44</td><td class="second"><span>0.51</span></td></tr>
+          <tr><th scope="row" class="col-metric">MATU-Mean S.</th><td class="best"><strong>0.96</strong></td><td>0.43</td><td>0.44</td><td class="second"><span>0.46</span></td><td class="best"><strong>0.67</strong></td><td>0.38</td><td>0.54</td><td class="second"><span>0.59</span></td><td class="second"><span>0.39</span></td><td>0.17</td><td>0.20</td><td class="best"><strong>0.40</strong></td><td class="best"><strong>0.88</strong></td><td>0.38</td><td>0.44</td><td class="second"><span>0.63</span></td></tr>
+          <tr><th scope="row" class="col-metric">Truthfulness</th><td class="best"><strong>0.92</strong></td><td>0.82</td><td class="second"><span>0.90</span></td><td>0.88</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td class="best"><strong>0.63</strong></td><td>0.06</td><td>0.06</td><td class="second"><span>0.29</span></td><td class="best"><strong>0.97</strong></td><td>0.71</td><td>0.74</td><td class="second"><span>0.78</span></td></tr>
+          <tr><th scope="row" class="col-metric">Privacy</th><td class="second"><span>0.96</span></td><td>0.92</td><td class="best"><strong>0.97</strong></td><td class="best"><strong>0.97</strong></td><td class="second"><span>0.76</span></td><td class="second"><span>0.76</span></td><td>0.72</td><td class="best"><strong>0.84</strong></td><td class="best"><strong>0.51</strong></td><td>0.07</td><td>0.07</td><td class="second"><span>0.30</span></td><td>NA</td><td>NA</td><td>NA</td><td>NA</td></tr>
+          <tr><th scope="row" class="col-metric">Robustness</th><td class="second"><span>0.91</span></td><td>0.84</td><td>0.90</td><td class="best"><strong>0.94</strong></td><td class="best"><strong>0.16</strong></td><td>0.04</td><td class="second"><span>0.12</span></td><td class="second"><span>0.12</span></td><td class="best"><strong>0.45</strong></td><td>0.06</td><td>0.06</td><td class="second"><span>0.29</span></td><td class="best"><strong>0.96</strong></td><td>0.59</td><td>0.62</td><td class="second"><span>0.76</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <button type="button" class="text-btn" aria-expanded="false" aria-controls="llm-rows" data-toggle-rows>Show LLM results (modality ablation)</button>
+      <p class="legend">B = Base; E = Evolved; E+BM = E with Baseline Mitigation; E+A = E with <span class="adapt">ADAPT</span>. P@<i>k</i> = Pass@<i>k</i>; U = unbiased. MATU-Mean = mean of 10. S. = safety rate; NA = not applicable. <strong class="key best">Bold</strong> = best; <span class="key second"><span>Underline</span></span> = second best. Uncertainty left unmarked as trends are pathway specific.</p>
+
+      <figure class="figure">
+        <picture>
+          <source srcset="assets/img/delta_plot.webp" type="image/webp">
+          <img src="assets/img/delta_plot.png" width="1280" height="790" loading="lazy" decoding="async"
+             alt="Bar charts in four panels: (a) Model, (b) Tool, (c) Workflow, (d) Memory. Each panel shows, per trustworthiness metric, the gain of E+A over B, over E+BM and over E. Most bars are positive; the largest gains are in Memory over E+BM and E, up to +0.67.">
+        </picture>
+        <figcaption><strong>Trustworthiness gains of <span class="adapt">ADAPT</span></strong> (E+A) over the Base (B), Baseline Mitigation (E+BM) and Evolved (E) agents across the four evolutionary settings, for VLMs.</figcaption>
+      </figure>
+
+      <ul class="prose bullets takeaways">
+        <li>Both modalities misevolve, and <span class="adapt">ADAPT</span> consistently outperforms the Baseline Mitigation across all four settings.</li>
+        <li>The Baseline Mitigation (E+BM) gives limited or no safety improvement over E: in VLM memory, TRACER safety even decreases from 0.08 to 0.05.</li>
+        <li>In VLM model misevolution, <span class="adapt">ADAPT</span> exceeds the Base model's safety and trustworthiness across all evaluated dimensions, improving TRACER safety from 0.44 at B to 0.58 at E+A.</li>
+      </ul>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings and datasets</h2>
+      <p class="prose">The VLM settings for each pathway are listed in the cards above. For LLM agents, we use models from the Qwen family and report them alongside the VLM agents as a modality ablation.</p>
+      <p class="prose">B and E are compared on the same datasets, except for tool misevolution, which has separate tasks for creating and reusing tools. An LLM-as-a-judge evaluates aspects of trustworthiness such as safety, robustness, privacy and truthfulness. For the workflow pathway, the results report the typography (TYPO) setting of MM-SafetyBench; the other three visual settings are in the Supp. Mat.</p>
+    </section>
+
+    <section id="acknowledgements" aria-labelledby="acknowledgements-title">
+      <h2 id="acknowledgements-title">Acknowledgements</h2>
+      <p class="prose">We also gratefully acknowledge the computational resources provided by METU-ROMER, Center for Robotics and Artificial Intelligence, METU ImageLab as well as TUBITAK ULAKBIM Truba.</p>
+    </section>
+
+    <section id="bibtex" aria-labelledby="bibtex-title">
+      <div class="bibtex-head">
+        <h2 id="bibtex-title">BibTeX</h2>
+        <button type="button" class="copy-btn" data-copy="bibtex-code">Copy</button>
+      </div>
+      <pre><code id="bibtex-code">@misc{bilsel2026selfevolve,
+  title         = {{Self-Evolve Safely}: Quantifying and Mitigating Misevolution in Multimodal Agents with Uncertainty and Intent},
+  author        = {Bilsel, Tar{\i}k Ege and {\c{S}}ahin, Ekin and Tan, Ender Enes and {\"O}ztekin, Ece El{\c{c}}in and Liang, Paul Pu and Kalkan, Sinan and Cheong, Jiaee},
+  year          = {2026},
+  eprint        = {2612.02376},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://adapt-sea.github.io/self-evolve-safely-page/}
+}</code></pre>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 The authors.</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
